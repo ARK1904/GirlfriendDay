@@ -1,5 +1,5 @@
 // CHANGE THIS TO YOUR SPECIAL DATE
-const PASSWORD = "2";
+const PASSWORD = "02/05/2025";
 
 const input = document.getElementById("password");
 
