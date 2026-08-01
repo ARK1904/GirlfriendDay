@@ -1,0 +1,1237 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+
+    height:100vh;
+    width:100%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:Poppins,sans-serif;
+
+    overflow:hidden;
+
+    touch-action:manipulation;
+
+    background:
+    linear-gradient(135deg,#ffd6e7,#ffeef6,#ffd6e7);
+
+    transition:opacity .7s ease;
+
+}
+
+
+.gift-container{
+
+    text-align:center;
+
+}
+
+
+h1{
+
+    color:#ff3d7a;
+
+    margin-bottom:50px;
+
+    font-size:clamp(22px,6vw,40px);
+
+    text-shadow:
+    0 0 15px rgba(255,105,180,.4);
+
+}
+
+
+
+/* ========================= */
+/* GIFT BOX */
+/* ========================= */
+
+
+.gift-box{
+
+    position:relative;
+
+    width:min(78vw,300px);
+    height:min(68vw,260px);
+
+    cursor:pointer;
+
+    transition:.35s ease;
+
+    transform:translateZ(0);
+
+    will-change:transform;
+
+}
+
+
+
+.gift-box:hover{
+
+    transform:
+    translateY(-8px);
+
+}
+
+
+/* ========================= */
+/* LID */
+/* ========================= */
+
+
+.lid{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:27%;
+
+    border-radius:
+    18px 18px 8px 8px;
+
+    background:
+    linear-gradient(#ff77a8,#ff4f8d);
+
+
+    border:3px solid #ffd76d;
+
+
+    box-shadow:
+
+    0 10px 25px rgba(0,0,0,.18);
+
+
+    z-index:5;
+
+
+    transform-origin:
+    bottom center;
+
+
+    transition:
+    1.2s ease;
+
+}
+
+
+
+/* ========================= */
+/* BOX BODY */
+/* ========================= */
+
+
+.box{
+
+    position:absolute;
+
+    bottom:0;
+    left:0;
+
+
+    width:100%;
+
+    height:73%;
+
+
+    border-radius:
+    10px 10px 22px 22px;
+
+
+    background:
+
+    linear-gradient(#ff93bb,#ff5f97);
+
+
+
+    border:3px solid #ffd76d;
+
+
+    box-shadow:
+
+    0 25px 40px rgba(0,0,0,.25);
+
+
+    overflow:hidden;
+
+}
+
+
+
+/* ========================= */
+/* RIBBON */
+/* ========================= */
+
+
+.vertical-ribbon{
+
+    position:absolute;
+
+    left:50%;
+
+    transform:
+    translateX(-50%);
+
+
+    width:12%;
+
+    height:100%;
+
+
+    background:#fff2f6;
+
+}
+
+
+
+.horizontal-ribbon{
+
+    position:absolute;
+
+    top:42px;
+
+
+    width:100%;
+
+    height:18%;
+
+
+    background:#fff2f6;
+
+}
+
+
+
+/* ========================= */
+/* OPEN TAG */
+/* ========================= */
+
+
+.gift-tag{
+
+    position:absolute;
+
+    left:50%;
+    top:45%;
+
+
+    transform:
+    translateX(-50%);
+
+
+    background:white;
+
+
+    padding:
+    12px 28px;
+
+
+    border-radius:40px;
+
+
+    font-weight:600;
+
+
+    color:#ff3d7a;
+
+
+    box-shadow:
+
+    0 5px 20px rgba(0,0,0,.15);
+
+}
+
+
+
+/* ========================= */
+/* BOW */
+/* ========================= */
+
+
+.bow{
+
+    position:absolute;
+
+    left:50%;
+    top:10px;
+
+
+    transform:
+    translateX(-50%);
+
+
+    width:120px;
+    height:50px;
+
+}
+
+
+.loop{
+
+    position:absolute;
+
+    width:45px;
+    height:45px;
+
+
+    border:
+    8px solid #fff2f6;
+
+
+    border-radius:50%;
+
+}
+
+
+.left{
+
+    left:8px;
+
+    transform:
+    rotate(-20deg);
+
+}
+
+
+.right{
+
+    right:8px;
+
+    transform:
+    rotate(20deg);
+
+}
+
+
+.knot{
+
+    position:absolute;
+
+    left:50%;
+    top:14px;
+
+
+    transform:
+    translateX(-50%);
+
+
+    width:24px;
+    height:24px;
+
+
+    background:#fff2f6;
+
+
+    border-radius:50%;
+
+}
+
+
+
+/* ========================= */
+/* OPEN ANIMATION */
+/* ========================= */
+
+
+.gift-box.open .lid{
+
+    transform:
+
+    translateY(-45px)
+    rotateX(125deg);
+
+}
+/* ========================= */
+/* PINK MAGIC LIGHT */
+/* ========================= */
+
+
+.magic-light{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:35%;
+
+
+    transform:
+    translateX(-50%)
+    scale(0);
+
+
+    width:85%;
+
+    aspect-ratio:1;
+
+
+    border-radius:50%;
+
+
+    background:
+
+
+    radial-gradient(circle,
+
+    rgba(255,170,210,.95) 0%,
+
+    rgba(255,120,190,.55) 45%,
+
+    transparent 80%);
+
+
+
+    filter:blur(18px);
+
+
+    opacity:0;
+
+
+    transition:1s;
+
+
+    z-index:1;
+
+
+    pointer-events:none;
+
+}
+
+
+
+.gift-box.open .magic-light{
+
+
+    opacity:1;
+
+
+    transform:
+
+    translateX(-50%)
+    scale(1.3);
+
+
+}
+
+
+
+/* ========================= */
+/* SPARKLES */
+/* ========================= */
+
+
+.sparkle{
+
+    position:absolute;
+
+    font-size:20px;
+
+
+    pointer-events:none;
+
+
+    animation:
+
+    sparkleRise 1.8s linear forwards;
+
+}
+
+
+
+@keyframes sparkleRise{
+
+
+0%{
+
+    opacity:0;
+
+
+    transform:
+
+    translateY(0)
+    scale(.4);
+
+}
+
+
+
+20%{
+
+    opacity:1;
+
+}
+
+
+
+100%{
+
+    opacity:0;
+
+
+    transform:
+
+    translateY(-180px)
+    scale(1.5);
+
+}
+
+
+}
+
+
+
+/* ========================= */
+/* ICON CONTAINER */
+/* ========================= */
+
+
+.icon-container{
+
+
+    position:absolute;
+
+
+    left:50%;
+
+    top:50%;
+
+
+    transform:
+
+    translate(-50%,-50%);
+
+
+
+    width:min(90vw,650px);
+
+
+    height:min(70vh,450px);
+
+
+
+    pointer-events:none;
+
+
+}
+
+
+
+/* ========================= */
+/* ICON CARDS */
+/* ========================= */
+
+
+.gift-icon{
+
+
+    position:absolute;
+
+
+    width:90px;
+
+    height:90px;
+
+
+
+    border-radius:22px;
+
+
+
+    background:
+
+    rgba(255,255,255,.92);
+
+
+
+    backdrop-filter:
+
+    blur(8px);
+
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+
+    text-decoration:none;
+
+
+
+    color:#ff3d7a;
+
+
+
+    font-weight:600;
+
+
+    font-size:16px;
+
+
+
+    box-shadow:
+
+
+    0 15px 35px rgba(0,0,0,.18);
+
+
+
+    opacity:0;
+
+
+
+    transform:
+
+
+    translateY(140px)
+
+    scale(.1)
+
+    rotate(25deg);
+
+
+
+    transition:
+
+
+    transform .9s cubic-bezier(.22,1.4,.3,1),
+
+
+    opacity .5s;
+
+
+
+    pointer-events:none;
+
+
+    overflow:hidden;
+
+
+    transform:
+
+    translateZ(0);
+
+}
+
+
+
+.gift-icon div{
+
+
+    font-size:34px;
+
+
+    margin-bottom:6px;
+
+
+}
+
+
+
+.gift-icon:hover{
+
+
+    transform:
+
+    scale(1.15);
+
+
+}
+
+
+
+/* ========================= */
+/* ICON POSITIONS */
+/* ========================= */
+
+
+.gallery{
+
+    left:280px;
+
+    top:10px;
+
+}
+
+
+
+.reasons{
+
+    left:110px;
+
+    top:120px;
+
+}
+
+
+
+.promise{
+
+    right:110px;
+
+    top:120px;
+
+}
+
+
+
+.game{
+
+    left:170px;
+
+    top:270px;
+
+}
+
+
+
+.final{
+
+    right:170px;
+
+    top:270px;
+
+}
+
+
+
+
+/* ========================= */
+/* SHOW ICONS */
+/* ========================= */
+
+
+.icon-container.show .gift-icon{
+
+
+    opacity:1;
+
+
+    pointer-events:auto;
+
+
+}
+
+
+
+/* Individual Pop Animation */
+
+
+.icon-container.show .gallery{
+
+
+    transform:
+
+    translateY(0)
+
+    scale(1)
+
+    rotate(0deg);
+
+
+
+    transition-delay:.2s;
+
+
+}
+
+
+
+.icon-container.show .reasons{
+
+
+    transform:
+
+    translateY(0)
+
+    scale(1)
+
+    rotate(0deg);
+
+
+
+    transition-delay:.35s;
+
+
+}
+
+
+
+.icon-container.show .promise{
+
+
+    transform:
+
+    translateY(0)
+
+    scale(1)
+
+    rotate(0deg);
+
+
+
+    transition-delay:.5s;
+
+
+}
+
+
+
+.icon-container.show .game{
+
+
+    transform:
+
+    translateY(0)
+
+    scale(1)
+
+    rotate(0deg);
+
+
+
+    transition-delay:.65s;
+
+
+}
+
+
+
+.icon-container.show .final{
+
+
+    transform:
+
+    translateY(0)
+
+    scale(1)
+
+    rotate(0deg);
+
+
+
+    transition-delay:.8s;
+
+
+}
+
+
+
+/* ========================= */
+/* FLOATING EFFECT */
+/* ========================= */
+
+
+@keyframes float{
+
+
+0%{
+
+    translateY:0;
+
+}
+
+
+50%{
+
+    translateY:-8px;
+
+}
+
+
+100%{
+
+    translateY:0;
+
+}
+
+
+}
+
+
+
+.icon-container.show .gift-icon{
+
+
+    animation:
+
+    float 3s ease-in-out infinite;
+
+
+}
+/* ========================= */
+/* RIPPLE EFFECT */
+/* ========================= */
+
+
+.ripple{
+
+    position:absolute;
+
+
+    width:20px;
+    height:20px;
+
+
+    border-radius:50%;
+
+
+    background:
+    rgba(255,255,255,.6);
+
+
+
+    left:50%;
+    top:50%;
+
+
+
+    transform:
+
+    translate(-50%,-50%)
+
+    scale(0);
+
+
+
+    pointer-events:none;
+
+
+}
+
+
+
+.gift-icon.clicked .ripple{
+
+
+    animation:
+
+    ripple .8s ease-out;
+
+
+}
+
+
+
+@keyframes ripple{
+
+
+0%{
+
+    transform:
+
+    translate(-50%,-50%)
+
+    scale(0);
+
+
+    opacity:1;
+
+}
+
+
+
+100%{
+
+
+    transform:
+
+    translate(-50%,-50%)
+
+    scale(12);
+
+
+    opacity:0;
+
+
+}
+
+
+}
+
+
+
+/* ========================= */
+/* CLICK GLOW */
+/* ========================= */
+
+
+.gift-icon.clicked{
+
+
+    box-shadow:
+
+
+    0 0 35px pink,
+
+
+    0 0 80px hotpink;
+
+
+
+    transform:
+
+    scale(1.15);
+
+
+}
+
+
+
+
+/* ========================= */
+/* PERFORMANCE OPTIMIZATION */
+/* ========================= */
+
+
+.gift-box,
+.lid,
+.box,
+.gift-icon{
+
+
+    -webkit-transform:
+
+    translateZ(0);
+
+
+    backface-visibility:hidden;
+
+
+    will-change:transform;
+
+
+}
+
+
+
+/* ========================= */
+/* ANDROID RESPONSIVE */
+/* ========================= */
+
+
+@media(max-width:600px){
+
+
+
+    h1{
+
+        margin-bottom:35px;
+
+    }
+
+
+
+    .gift-icon{
+
+
+        width:70px;
+
+        height:70px;
+
+
+        border-radius:18px;
+
+
+        font-size:13px;
+
+
+    }
+
+
+
+    .gift-icon div{
+
+
+        font-size:28px;
+
+
+        margin-bottom:3px;
+
+
+    }
+
+
+
+    .gallery{
+
+
+        left:50%;
+
+        top:0;
+
+
+        transform:
+
+        translateX(-50%);
+
+    }
+
+
+
+    .reasons{
+
+
+        left:5%;
+
+        top:35%;
+
+
+    }
+
+
+
+    .promise{
+
+
+        right:5%;
+
+        top:35%;
+
+
+    }
+
+
+
+    .game{
+
+
+        left:15%;
+
+        bottom:5%;
+
+        top:auto;
+
+
+    }
+
+
+
+    .final{
+
+
+        right:15%;
+
+        bottom:5%;
+
+        top:auto;
+
+
+    }
+
+
+
+}
+
+
+
+/* ========================= */
+/* SMALL PHONES */
+/* ========================= */
+
+
+@media(max-width:360px){
+
+
+    .gift-box{
+
+
+        width:230px;
+
+        height:200px;
+
+
+    }
+
+
+
+    .gift-icon{
+
+
+        width:60px;
+
+        height:60px;
+
+
+        font-size:12px;
+
+
+    }
+
+
+
+    .gift-icon div{
+
+
+        font-size:24px;
+
+
+    }
+
+
+
+    .gift-tag{
+
+
+        padding:
+
+        10px 20px;
+
+
+        font-size:13px;
+
+
+    }
+
+
+}
+
+
+
+/* ========================= */
+/* LANDSCAPE MOBILE */
+/* ========================= */
+
+
+@media(max-height:500px)
+and (orientation:landscape){
+
+
+    h1{
+
+        display:none;
+
+    }
+
+
+    .gift-box{
+
+
+        transform:
+
+        scale(.75);
+
+
+    }
+
+
+
+}
